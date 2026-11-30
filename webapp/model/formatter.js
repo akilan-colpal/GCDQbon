@@ -9,7 +9,8 @@ sap.ui.define([
         if (!sYyyyMmDd) {
             return "";
         }
-        var oDate = oParser.parse(String(sYyyyMmDd).trim());
+        var sNormalized = String(sYyyyMmDd).replace(/[-\s]/g, "").slice(0, 8);
+        var oDate = oParser.parse(sNormalized);
         if (!oDate) {
             return "";
         }

@@ -65,32 +65,18 @@ sap.ui.define([
             oDetailModel.setProperty("/data", oQuarter.statement);
             oDetailModel.setProperty("/isPdfButtonVisible", true);
 
-            var aQuarterSummaries = oQuarter.statement.to_qSum || [];
-            var aAllKpis = oQuarter.statement.to_KPIs || [];
-
             var sCurrency = oQuarter.statement.currency || "";
-            var fQuarterlyTargetAmount = 0;
-            var aPlans = aQuarterSummaries.map(function (oSummary) {
-                var aMatchedKpis = aAllKpis.filter(function (oKpi) {
-                    return oKpi.startKpiDate === oSummary.startQSumDate && oKpi.endKpiDate === oSummary.endQSumDate;
-                });
-                if (aMatchedKpis.length === 0 && aQuarterSummaries.length === 1) {
-                    aMatchedKpis = aAllKpis;
-                }
-                var oFirstKpi = aMatchedKpis[0] || aAllKpis[0] || {};
-                fQuarterlyTargetAmount += parseFloat(String(oSummary.quarterTargetAmount || "0").trim()) || 0;
-
+            var aPlans = (oQuarter.statement.plans || []).map(function (oPlan) {
                 return {
-                    periodDays: formatter.formatDateRange(oSummary.startQSumDate, oSummary.endQSumDate),
-                    planType: oSummary.planType || "",
-                    quarterTargetAmount: oSummary.quarterTargetAmount,
-                    prorationPercent: oSummary.prorationPercent || oSummary.paymentPeriod,
-                    proratedTarget: oFirstKpi.proratedTarget,
-                    segmentAward: oSummary.segmentAward,
+                    periodDays: oPlan.periodDays || formatter.formatDateRange(oPlan.segmentStart, oPlan.segmentEnd),
+                    planType: oPlan.planType || "",
+                    prorationPercent: oPlan.prorationPercent,
+                    proratedTarget: oPlan.proratedTarget,
+                    segmentAward: oPlan.segmentAward,
                     showCalc: false,
-                    kpis: aMatchedKpis.map(function (oKpi) {
+                    kpis: (oPlan.kpis || []).map(function (oKpi) {
                         return Object.assign({}, oKpi, {
-                            prorationPercent: oSummary.prorationPercent || oSummary.paymentPeriod
+                            prorationPercent: oPlan.prorationPercent
                         }, this._buildKpiChartData(oKpi, sCurrency, oLang));
                     }.bind(this))
                 };
@@ -98,11 +84,9 @@ sap.ui.define([
 
             this.getView().setModel(new JSONModel({
                 earnings: {
-                    bonusableQuarterEarn: aQuarterSummaries[0]?.bonusableQuarterEarn || oQuarter.statement.bonusableEarnings,
-                    quarterTargetPercent: aQuarterSummaries[0]?.quarterTargetPercent,
-                    quarterTargetAmount: aQuarterSummaries.length > 1
-                        ? fQuarterlyTargetAmount.toFixed(2)
-                        : (aQuarterSummaries[0]?.quarterTargetAmount || "0"),
+                    bonusableQuarterEarn: oQuarter.statement.bonusableEarnings,
+                    quarterTargetPercent: oQuarter.statement.quarterTargetPercent,
+                    quarterTargetAmount: oQuarter.statement.quarterTargetAmount || "0",
                     showCalc: false
                 },
                 plans: aPlans

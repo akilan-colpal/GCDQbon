@@ -355,77 +355,70 @@ sap.ui.define([
             oView.setBusy(true);
 
             try {
-                var aResponses = await Promise.all(aQuarters.map(function (oQ) {
-                    return new Promise(function (resolve) {
-                        oODataModel.read("/ZI_QBON_DD", {
-                            filters: [
-                                new Filter("global_id", FilterOperator.EQ, sGlobalId),
-                                new Filter("bonusYear", FilterOperator.EQ, sYear),
-                                new Filter("bonusQuarter", FilterOperator.EQ, oQ.quarter)
-                            ],
-                            urlParameters: { "$expand": "to_KPIs,to_qSum" },
-                            success: function (oData) {
-                                resolve({ quarter: oQ.quarter, results: oData.results || [] });
-                            },
-                            error: function () {
-                                resolve({ quarter: oQ.quarter, results: [] });
-                            }
-                        });
+                var oYearRow = await new Promise(function (resolve) {
+                    oODataModel.read("/ZI_QBON_YEAR_DD", {
+                        filters: [
+                            new Filter("global_id", FilterOperator.EQ, sGlobalId),
+                            new Filter("bonusYear", FilterOperator.EQ, sYear)
+                        ],
+                        urlParameters: { "$expand": "_Quarters/_Plans/_KPIs" },
+                        success: function (oData) {
+                            resolve((oData && oData.results && oData.results[0]) || {});
+                        },
+                        error: function () {
+                            resolve({});
+                        }
                     });
-                }));
+                });
 
-                var aCards = [];
-                var oLatest = aResponses[aResponses.length - 1];
-                var oLatestRecord = oLatest && oLatest.results && oLatest.results[0];
-                var sYtdAmount = (oLatestRecord && oLatestRecord.totalBonusYTD) || "0";
-                var sCurrency = (oLatestRecord && oLatestRecord.currency) || "";
+                var sYtdAmount = oYearRow.totalBonusYTD || "0";
+                var sCurrency = oYearRow.currency || "";
+                var aQtrRows = (oYearRow._Quarters && oYearRow._Quarters.results) || oYearRow._Quarters || [];
 
-                aResponses.forEach(function (oRes) {
-                    var sQuarter = oRes.quarter;
-                    var oRecord = oRes.results[0];
+                var aCards = aQuarters.map(function (oQ) {
+                    var sQuarter = String(oQ.quarter || "").toUpperCase();
+                    var oQtr = aQtrRows.find(function (oItem) {
+                        return String(oItem.bonusQuarter || "").toUpperCase() === sQuarter;
+                    });
 
-                    if (!oRecord) {
-                        aCards.push({
+                    if (!oQtr) {
+                        return {
                             quarter: sQuarter,
                             periodDays: "",
                             totalQuarterAward: "0",
                             currency: sCurrency,
                             statement: null
+                        };
+                    }
+
+                    var aRawPlans = (oQtr._Plans && oQtr._Plans.results) || oQtr._Plans || [];
+                    var aPlans = aRawPlans.map(function (oPlan) {
+                        return Object.assign({}, oPlan, {
+                            periodDays: formatter.formatDateRange(oPlan.segmentStart, oPlan.segmentEnd),
+                            kpis: (oPlan._KPIs && oPlan._KPIs.results) || oPlan._KPIs || []
                         });
-                        return;
-                    }
-
-                    oRecord.to_KPIs = (oRecord.to_KPIs && oRecord.to_KPIs.results) || oRecord.to_KPIs || [];
-                    oRecord.to_qSum = (oRecord.to_qSum && oRecord.to_qSum.results) || oRecord.to_qSum || [];
-
-                    if (oRecord.currency) {
-                        sCurrency = oRecord.currency;
-                    }
-
-                    // Backend returns YTD summaries (Q1..QX); keep only this quarter's rows.
-                    var aSums = oRecord.to_qSum.filter(function (oSum) {
-                        return String(oSum.summaryQuarter || "").toUpperCase() === sQuarter;
                     }).sort(function (a, b) {
-                        return (a.startQSumDate || "") < (b.startQSumDate || "") ? -1 : 1;
+                        return (a.segmentStart || "") < (b.segmentStart || "") ? -1 : 1;
                     });
 
-                    var sPeriodDays = "";
-                    if (aSums.length > 0) {
+                    var sPeriodDays = formatter.formatDateRange(oQtr.periodStart, oQtr.periodEnd);
+                    if (!sPeriodDays && aPlans.length > 0) {
                         sPeriodDays = formatter.formatDateRange(
-                            aSums[0].startQSumDate,
-                            aSums[aSums.length - 1].endQSumDate
+                            aPlans[0].segmentStart,
+                            aPlans[aPlans.length - 1].segmentEnd
                         );
                     }
 
-                    aCards.push({
+                    return {
                         quarter: sQuarter,
                         periodDays: sPeriodDays,
-                        totalQuarterAward: oRecord.totalQuarterAward || "0",
-                        currency: oRecord.currency || sCurrency,
-                        statement: Object.assign({}, oRecord, {
-                            to_qSum: aSums
+                        totalQuarterAward: oQtr.totalQuarterAward || "0",
+                        currency: sCurrency,
+                        statement: Object.assign({}, oQtr, {
+                            currency: sCurrency,
+                            plans: aPlans
                         })
-                    });
+                    };
                 });
 
                 oViewModel.setProperty("/searchCriteria/year", sYear);
