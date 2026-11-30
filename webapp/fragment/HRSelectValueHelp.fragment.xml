@@ -14,10 +14,9 @@
             <fb:FilterBar
                 id="valueHelpFilterBar"
                 advancedMode="true"
-                search=".onFilterBarSearch"
                 filterBarExpanded="false"
-                showGoOnFB="true"
-                showClearOnFB="true">
+                showGoOnFB="false"
+                showClearOnFB="false">
             </fb:FilterBar>
         </filterBar>
 

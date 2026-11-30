@@ -145,7 +145,7 @@ sap.ui.define([
                     { label: "First Name", template: "firstName" },
                     { label: "Last Name", template: "lastName" }
                 ],
-                title: "Employees",
+                title: this.getView().getModel("i18n").getResourceBundle().getText("SEARCH_AND_SELECT_EMPLOYEE"),
                 aFilters: [],
                 aSorters: []
             };

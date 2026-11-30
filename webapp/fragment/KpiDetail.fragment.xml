@@ -27,6 +27,13 @@
                     <headerToolbar>
                         <OverflowToolbar>
                             <Title text="{mChartModel>KPIName}" level="H6"/>
+                            <ObjectStatus
+                                text="{path: 'mChartModel>teamWeight', formatter: '.formatPercent'}"
+                                tooltip="{i18n>TEAM_WEIGHT}"
+                                inverted="true"
+                                state="None"
+                                class="sapUiTinyMarginBegin"
+                                visible="{= !!${mChartModel>teamWeight} }"/>
                             <ToolbarSpacer/>
                             <ObjectNumber
                                 inverted="true"
@@ -38,7 +45,7 @@
                     <content>
                         <layout:Grid defaultSpan="XL6 L6 M6 S12" containerQuery="true" width="100%" class="sapUiSmallMarginTop">
                             <VBox class="qbKpiCol sapUiSmallMarginEnd sapUiSmallMarginBottom">
-                                <HBox class="qbFormula sapUiMediumMarginBottom" alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
+                                <HBox class="qbFormula" alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
                                     <VBox class="sapUiTinyMargin">
                                         <ObjectNumber
                                             emphasized="true"
@@ -58,7 +65,10 @@
                                     </VBox>
                                     <Title text="=" titleStyle="H5"/>
                                 </HBox>
-                                <HBox class="qbFormula sapUiMediumMarginBottom" alignItems="Center" justifyContent="Center" wrap="Wrap">
+                                <HBox justifyContent="Center" width="100%" class="sapUiTinyMarginTopBottom">
+                                    <core:Icon src="sap-icon://arrow-down" decorative="true" color="#0068FF"/>
+                                </HBox>
+                                <HBox class="qbFormula" alignItems="Center" justifyContent="Center" wrap="Wrap">
                                     <VBox alignItems="Center" class="qbFormulaResult">
                                         <ObjectNumber
                                             emphasized="true"
@@ -71,6 +81,9 @@
                                         <Title text="{ path: 'mChartModel>kpiPayoutPercent', formatter: '.formatPercent' }" titleStyle="H5"/>
                                         <Label text="{i18n>KPI_PAYOUT_PERCENT}" class="sapUiTinyMarginTop"/>
                                     </VBox>
+                                </HBox>
+                                <HBox justifyContent="Center" width="100%" class="sapUiTinyMarginTopBottom">
+                                    <core:Icon src="sap-icon://arrow-down" decorative="true" color="#0068FF"/>
                                 </HBox>
                                 <HBox class="qbFormulaResult" justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap" width="100%">
                                     <Title text="{i18n>MY_KPI_PAYOUT}" titleStyle="H5" class="sapUiTinyMarginEnd"/>

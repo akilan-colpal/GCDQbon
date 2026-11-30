@@ -43,9 +43,8 @@
                     width="100%">
 
                     <VBox class="qbBrandSurface qbHero" width="100%">
+                        <Title text="{mQuartersModel>/selectedEmployeeName}" titleStyle="H5" wrapping="true" class="qbContrastText sapUiTinyMarginBottom"/>
                         <Title text="{mQuartersModel>/searchCriteria/year}" titleStyle="H1" wrapping="true" class="qbContrastText"/>
-                        <Title text="{i18n>PICK_QUARTER}" titleStyle="H4" wrapping="true" class="qbContrastText sapUiSmallMarginTop"/>
-                        <Text text="{mQuartersModel>/selectedEmployeeName}" class="qbContrastText sapUiTinyMarginTop"/>
                         <Title text="{i18n>YEAR_TO_DATE}" titleStyle="H4" class="qbContrastText sapUiMediumMarginTop"/>
                         <HBox alignItems="End" wrap="Wrap" class="sapUiSmallMarginBottom">
                             <Title
@@ -55,6 +54,7 @@
                                 text="{path: 'mQuartersModel>/ytdAmount', formatter: '.formatCleanNumber'}"/>
                             <Title text="{mQuartersModel>/currency}" titleStyle="H4" class="qbContrastText"/>
                         </HBox>
+                        <Title text="{i18n>PICK_QUARTER}" titleStyle="H4" wrapping="true" class="qbContrastText sapUiSmallMarginTop"/>
 
                         <!-- One pill per /quarterCards row. -->
                         <List

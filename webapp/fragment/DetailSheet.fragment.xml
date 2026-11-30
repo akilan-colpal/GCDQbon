@@ -55,9 +55,15 @@
                                     class="qbContrastText"/>
                             </HBox>
                             <Text
-                                text="{= ${mChartModel>periodDays} + (${mChartModel>planType} ? ' · ' + ${mChartModel>planType} : '') }"
+                                text="{mChartModel>planType}"
+                                visible="{= !!${mChartModel>planType} }"
                                 textAlign="Center"
                                 class="qbContrastText sapUiTinyMarginTop"
+                                wrapping="true"/>
+                            <Text
+                                text="{mChartModel>periodDays}"
+                                textAlign="Center"
+                                class="qbContrastText"
                                 wrapping="true"/>
                         </VBox>
                     </HBox>

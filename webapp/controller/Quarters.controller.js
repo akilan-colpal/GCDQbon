@@ -101,7 +101,7 @@ sap.ui.define([
                     bonusableQuarterEarn: aQuarterSummaries[0]?.bonusableQuarterEarn || oQuarter.statement.bonusableEarnings,
                     quarterTargetPercent: aQuarterSummaries[0]?.quarterTargetPercent,
                     quarterTargetAmount: aQuarterSummaries.length > 1
-                        ? String(fQuarterlyTargetAmount)
+                        ? fQuarterlyTargetAmount.toFixed(2)
                         : (aQuarterSummaries[0]?.quarterTargetAmount || "0"),
                     showCalc: false
                 },
@@ -260,12 +260,15 @@ sap.ui.define([
 
                             var oBlob = new Blob([aBytes], { type: "application/pdf" });
                             var sBlobUrl = URL.createObjectURL(oBlob);
-                            var oNewTab = window.open("", "_blank");
-                            if (oNewTab) {
-                                oNewTab.location.href = sBlobUrl;
-                            } else {
-                                MessageBox.error("Unable to open PDF. Please allow pop-ups for this site.");
-                            }
+                            var oLink = document.createElement("a");
+                            oLink.href = sBlobUrl;
+                            oLink.download = "Bonus_" + sYear + "_" + sQuarter + "_" + sGlobalId + ".pdf";
+                            document.body.appendChild(oLink);
+                            oLink.click();
+                            document.body.removeChild(oLink);
+                            setTimeout(function () {
+                                URL.revokeObjectURL(sBlobUrl);
+                            }, 1000);
                         } catch (e) {
                             MessageBox.error("An error occurred while generating the PDF file locally.");
                         }
