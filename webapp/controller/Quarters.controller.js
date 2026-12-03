@@ -1,15 +1,15 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
-    "sap/m/MessageToast",
     "sap/m/MessageBox",
     "adobeform/model/formatter"
-], function (Controller, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter) {
+], function (Controller, Filter, FilterOperator, MessageBox, formatter) {
     "use strict";
 
     return Controller.extend("adobeform.controller.Quarters", {
+
+        formatter: formatter,
 
         onInit: function () {
             this.getOwnerComponent().getRouter().getRoute("RouteQuarters").attachPatternMatched(this.onRouteMatched, this);
@@ -18,7 +18,7 @@ sap.ui.define([
         onFlexColStateChange: function (oEvent) {
             var bIsPhone = oEvent.getParameter("isPhone");
             var oDetailModel = this.getOwnerComponent().getModel("mDetailModel");
-            var bDetailOpen = oDetailModel && oDetailModel.getProperty("/isPdfButtonVisible");
+            var bDetailOpen = !!(oDetailModel && oDetailModel.getProperty("/data/global_id"));
             if (bDetailOpen) {
                 return;
             }
@@ -43,15 +43,8 @@ sap.ui.define([
         },
 
         onSelectQuarter: function (oEvent) {
-            var oList = oEvent.getSource();
-            var oItem = oEvent.getParameter("listItem");
-            var oQuarter = oItem.getBindingContext("mQuartersModel").getObject();
+            var oQuarter = oEvent.getParameter("listItem").getBindingContext("mQuartersModel").getObject();
             var oLang = this.getView().getModel("i18n").getResourceBundle();
-            if (!oQuarter.statement) {
-                oList.removeSelections(true);
-                MessageToast.show(oLang.getText("NO_RECORDS"));
-                return;
-            }
 
             var oQuartersModel = this.getOwnerComponent().getModel("mQuartersModel");
             var oDetailModel = this.getOwnerComponent().getModel("mDetailModel");
@@ -62,35 +55,22 @@ sap.ui.define([
                 year: oCriteria.year,
                 quarter: oQuarter.quarter
             });
-            oDetailModel.setProperty("/data", oQuarter.statement);
-            oDetailModel.setProperty("/isPdfButtonVisible", true);
 
             var sCurrency = oQuarter.statement.currency || "";
             var aPlans = (oQuarter.statement.plans || []).map(function (oPlan) {
-                return {
+                return Object.assign({}, oPlan, {
                     periodDays: oPlan.periodDays || formatter.formatDateRange(oPlan.segmentStart, oPlan.segmentEnd),
-                    planType: oPlan.planType || "",
-                    prorationPercent: oPlan.prorationPercent,
-                    proratedTarget: oPlan.proratedTarget,
-                    segmentAward: oPlan.segmentAward,
                     showCalc: false,
                     kpis: (oPlan.kpis || []).map(function (oKpi) {
-                        return Object.assign({}, oKpi, {
-                            prorationPercent: oPlan.prorationPercent
-                        }, this._buildKpiChartData(oKpi, sCurrency, oLang));
+                        return Object.assign({}, oKpi, this._buildKpiChartData(oKpi, sCurrency, oLang));
                     }.bind(this))
-                };
+                });
             }.bind(this));
 
-            this.getView().setModel(new JSONModel({
-                earnings: {
-                    bonusableQuarterEarn: oQuarter.statement.bonusableEarnings,
-                    quarterTargetPercent: oQuarter.statement.quarterTargetPercent,
-                    quarterTargetAmount: oQuarter.statement.quarterTargetAmount || "0",
-                    showCalc: false
-                },
+            oDetailModel.setProperty("/data", Object.assign({}, oQuarter.statement, {
+                showCalc: false,
                 plans: aPlans
-            }), "mChartModel");
+            }));
 
             var oFcl = this.byId("fcl");
             oFcl.setLayout("TwoColumnsMidExpanded");
@@ -113,11 +93,9 @@ sap.ui.define([
             if (oDetailPage && oDetailPage.scrollTo) {
                 oDetailPage.scrollTo(0, 0);
             }
-            this.getView().setModel(new JSONModel({}), "mChartModel");
             var oDetailModel = this.getOwnerComponent().getModel("mDetailModel");
             if (oDetailModel) {
                 oDetailModel.setProperty("/data", {});
-                oDetailModel.setProperty("/isPdfButtonVisible", false);
             }
         },
 
@@ -142,12 +120,12 @@ sap.ui.define([
 
             var aPoints = aRawPoints.map(function (oPoint) {
                 return {
-                    label: oPoint.val === 0 ? "0" : this.formatCleanNumber(oPoint.val),
+                    label: oPoint.val === 0 ? "0" : formatter.formatCleanNumber(oPoint.val),
                     payoutPercent: oPoint.y
                 };
-            }.bind(this));
+            });
 
-            var sAchievementLabel = this.formatCleanNumber(oKpi.kpiResAchievement);
+            var sAchievementLabel = formatter.formatCleanNumber(oKpi.kpiResAchievement);
 
             return {
                 chartPoints: aPoints,
@@ -200,15 +178,10 @@ sap.ui.define([
         onGeneratePress: function () {
             var oView = this.getView();
             var oDetailModel = this.getOwnerComponent().getModel("mDetailModel");
-            var oCriteria = oDetailModel.getProperty("/searchCriteria") || {};
-            var sGlobalId = oCriteria.globalId || "";
-            var sYear = oCriteria.year || "";
-            var sQuarter = oCriteria.quarter || "";
-
-            if (!sGlobalId || !sYear || !sQuarter) {
-                MessageBox.error("Missing search criteria to generate PDF.");
-                return;
-            }
+            var oCriteria = oDetailModel.getProperty("/searchCriteria");
+            var sGlobalId = oCriteria.globalId;
+            var sYear = oCriteria.year;
+            var sQuarter = oCriteria.quarter;
 
             var oAppSettings = this.getOwnerComponent().getModel("appSettings");
             var sPdfLanguage = (oAppSettings && oAppSettings.getProperty("/language")) || "en";
@@ -222,13 +195,11 @@ sap.ui.define([
 
             var oODataModel = this.getOwnerComponent().getModel();
 
-            oDetailModel.setProperty("/pdfLoading", true);
             oView.setBusy(true);
             oODataModel.read("/ZI_QBON_DD", {
                 filters: aFilters,
                 success: function (oData) {
                     oView.setBusy(false);
-                    oDetailModel.setProperty("/pdfLoading", false);
 
                     if (oData.results && oData.results.length > 0 && oData.results[0].PdfContent) {
                         try {
@@ -262,32 +233,9 @@ sap.ui.define([
                 },
                 error: function () {
                     oView.setBusy(false);
-                    oDetailModel.setProperty("/pdfLoading", false);
                     MessageBox.error("Failed to fetch the PDF from the backend.");
                 }
             });
-        },
-
-        // =======================================================
-        // FORMATTERS
-        // =======================================================
-        formatCleanNumber: function (sValue) {
-            if (sValue === null || sValue === undefined || sValue === "") {
-                return "";
-            }
-            var fValue = parseFloat(String(sValue).trim());
-            if (isNaN(fValue)) {
-                return sValue;
-            }
-            return fValue.toLocaleString(undefined, {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 20
-            });
-        },
-
-        formatPercent: function (sValue) {
-            var sFormatted = this.formatCleanNumber(sValue);
-            return sFormatted ? sFormatted + "%" : "";
         }
     });
 });

@@ -5,15 +5,17 @@
 	--sapFontBoldFamily: "DM Sans", "72-Bold", "72", "72full", Arial, Helvetica, sans-serif;
 	--sapFontSemiboldFamily: "DM Sans", "72-Semibold", "72", "72full", Arial, Helvetica, sans-serif;
 	--sapFontHeaderFamily: "DM Sans", "72-Bold", "72", "72full", Arial, Helvetica, sans-serif;
-	--sapBrandColor: #0068FF;
-	--sapHighlightColor: #0068FF;
-	--sapInformationColor: #0068FF;
-	--sapInformationBorderColor: #0068FF;
+	--cpBlue: #0068FF;
+	--cpNavy: #002A46;
+	--sapBrandColor: var(--cpBlue);
+	--sapHighlightColor: var(--cpBlue);
+	--sapInformationColor: var(--cpBlue);
+	--sapInformationBorderColor: var(--cpBlue);
 	--sapInformationBackground: color-mix(in srgb, #ABC2DB 35%, #FFFFFF);
-	--sapButton_Emphasized_Background: #0068FF;
-	--sapButton_Emphasized_BorderColor: #0068FF;
-	--sapButton_Emphasized_Hover_Background: #002A46;
-	--sapButton_Emphasized_Hover_BorderColor: #002A46;
+	--sapButton_Emphasized_Background: var(--cpBlue);
+	--sapButton_Emphasized_BorderColor: var(--cpBlue);
+	--sapButton_Emphasized_Hover_Background: var(--cpNavy);
+	--sapButton_Emphasized_Hover_BorderColor: var(--cpNavy);
 }
 
 .qbCanvas {
@@ -21,14 +23,13 @@
 }
 
 .toolHeader {
-	background-color: #002A46 !important;
+	background-color: var(--cpNavy) !important;
 }
 
 .toolHeader .qbHeaderText {
 	color: var(--sapContent_ContrastTextColor);
 }
 
-.qbOverline,
 .qbAccent {
 	color: var(--sapBrandColor);
 }

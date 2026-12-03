@@ -127,7 +127,154 @@
         </ReferentialConstraint>
       </Association>
 
+      <EntityType Name="ZI_QBON_YEAR_DDType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="global_id"/>
+          <PropertyRef Name="bonusYear"/>
+        </Key>
+        <Property Name="global_id" Type="Edm.String" Nullable="false" MaxLength="100"/>
+        <Property Name="bonusYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="currency" Type="Edm.String" MaxLength="10"/>
+        <Property Name="totalBonusYTD" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="to_Quarters" Relationship="cds_z_gcdqbon.to_Quarters" FromRole="FromRole_to_Quarters" ToRole="ToRole_to_Quarters"/>
+      </EntityType>
+
+      <EntityType Name="ZI_QBON_QTR_DDType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="global_id"/>
+          <PropertyRef Name="bonusYear"/>
+          <PropertyRef Name="bonusQuarter"/>
+        </Key>
+        <Property Name="global_id" Type="Edm.String" Nullable="false" MaxLength="100"/>
+        <Property Name="bonusYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="bonusQuarter" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="VarPayTemplateName" Type="Edm.String" MaxLength="255"/>
+        <Property Name="periodStart" Type="Edm.String" MaxLength="20"/>
+        <Property Name="periodEnd" Type="Edm.String" MaxLength="20"/>
+        <Property Name="totalQuarterAward" Type="Edm.String" MaxLength="255"/>
+        <Property Name="bonusableEarnings" Type="Edm.String" MaxLength="255"/>
+        <Property Name="quarterTargetPercent" Type="Edm.String" MaxLength="255"/>
+        <Property Name="quarterTargetAmount" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="to_Plans" Relationship="cds_z_gcdqbon.to_Plans" FromRole="FromRole_to_Plans" ToRole="ToRole_to_Plans"/>
+      </EntityType>
+
+      <EntityType Name="ZI_QBON_PLAN_DDType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="global_id"/>
+          <PropertyRef Name="bonusYear"/>
+          <PropertyRef Name="bonusQuarter"/>
+          <PropertyRef Name="planId"/>
+        </Key>
+        <Property Name="global_id" Type="Edm.String" Nullable="false" MaxLength="100"/>
+        <Property Name="bonusYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="bonusQuarter" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="planId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="segmentStart" Type="Edm.String" MaxLength="20"/>
+        <Property Name="segmentEnd" Type="Edm.String" MaxLength="20"/>
+        <Property Name="planType" Type="Edm.String" MaxLength="255"/>
+        <Property Name="segmentAward" Type="Edm.String" MaxLength="255"/>
+        <Property Name="prorationPercent" Type="Edm.String" MaxLength="255"/>
+        <Property Name="proratedTarget" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="to_KPIs" Relationship="cds_z_gcdqbon.to_PlanKPIs" FromRole="FromRole_to_PlanKPIs" ToRole="ToRole_to_PlanKPIs"/>
+      </EntityType>
+
+      <EntityType Name="ZI_QBON_PLAN_KPI_DDType" sap:content-version="1">
+        <Key>
+          <PropertyRef Name="global_id"/>
+          <PropertyRef Name="bonusYear"/>
+          <PropertyRef Name="bonusQuarter"/>
+          <PropertyRef Name="planId"/>
+          <PropertyRef Name="KPIName"/>
+        </Key>
+        <Property Name="global_id" Type="Edm.String" Nullable="false" MaxLength="100"/>
+        <Property Name="bonusYear" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="bonusQuarter" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="planId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="KPIName" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="proratedTarget" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiWeight" Type="Edm.String" MaxLength="255"/>
+        <Property Name="teamWeight" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiTargetAmount" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiPayoutPercent" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiPayout" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiResThreshold" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiThresholdPercent" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiThresholdAmount" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiResTarget" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiResMaxPayout" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiMaxPayoutPercent" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiMaxPayoutAmount" Type="Edm.String" MaxLength="255"/>
+        <Property Name="kpiResAchievement" Type="Edm.String" MaxLength="255"/>
+      </EntityType>
+
+      <Association Name="to_Quarters" sap:content-version="1">
+        <End Type="cds_z_gcdqbon.ZI_QBON_YEAR_DDType" Multiplicity="1" Role="FromRole_to_Quarters"/>
+        <End Type="cds_z_gcdqbon.ZI_QBON_QTR_DDType" Multiplicity="*" Role="ToRole_to_Quarters"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_to_Quarters">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+          </Principal>
+          <Dependent Role="ToRole_to_Quarters">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="to_Plans" sap:content-version="1">
+        <End Type="cds_z_gcdqbon.ZI_QBON_QTR_DDType" Multiplicity="1" Role="FromRole_to_Plans"/>
+        <End Type="cds_z_gcdqbon.ZI_QBON_PLAN_DDType" Multiplicity="*" Role="ToRole_to_Plans"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_to_Plans">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+            <PropertyRef Name="bonusQuarter"/>
+          </Principal>
+          <Dependent Role="ToRole_to_Plans">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+            <PropertyRef Name="bonusQuarter"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
+      <Association Name="to_PlanKPIs" sap:content-version="1">
+        <End Type="cds_z_gcdqbon.ZI_QBON_PLAN_DDType" Multiplicity="1" Role="FromRole_to_PlanKPIs"/>
+        <End Type="cds_z_gcdqbon.ZI_QBON_PLAN_KPI_DDType" Multiplicity="*" Role="ToRole_to_PlanKPIs"/>
+        <ReferentialConstraint>
+          <Principal Role="FromRole_to_PlanKPIs">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+            <PropertyRef Name="bonusQuarter"/>
+            <PropertyRef Name="planId"/>
+          </Principal>
+          <Dependent Role="ToRole_to_PlanKPIs">
+            <PropertyRef Name="global_id"/>
+            <PropertyRef Name="bonusYear"/>
+            <PropertyRef Name="bonusQuarter"/>
+            <PropertyRef Name="planId"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+
       <EntityContainer Name="cds_z_gcdqbon_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+        <EntitySet Name="ZI_QBON_YEAR_DD" EntityType="cds_z_gcdqbon.ZI_QBON_YEAR_DDType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+        <EntitySet Name="ZI_QBON_QTR_DD" EntityType="cds_z_gcdqbon.ZI_QBON_QTR_DDType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+        <EntitySet Name="ZI_QBON_PLAN_DD" EntityType="cds_z_gcdqbon.ZI_QBON_PLAN_DDType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+        <EntitySet Name="ZI_QBON_PLAN_KPI_DD" EntityType="cds_z_gcdqbon.ZI_QBON_PLAN_KPI_DDType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+        <AssociationSet Name="to_Quarters" Association="cds_z_gcdqbon.to_Quarters" sap:creatable="false" sap:updatable="false" sap:deletable="false">
+          <End EntitySet="ZI_QBON_YEAR_DD" Role="FromRole_to_Quarters"/>
+          <End EntitySet="ZI_QBON_QTR_DD" Role="ToRole_to_Quarters"/>
+        </AssociationSet>
+        <AssociationSet Name="to_Plans" Association="cds_z_gcdqbon.to_Plans" sap:creatable="false" sap:updatable="false" sap:deletable="false">
+          <End EntitySet="ZI_QBON_QTR_DD" Role="FromRole_to_Plans"/>
+          <End EntitySet="ZI_QBON_PLAN_DD" Role="ToRole_to_Plans"/>
+        </AssociationSet>
+        <AssociationSet Name="to_PlanKPIs" Association="cds_z_gcdqbon.to_PlanKPIs" sap:creatable="false" sap:updatable="false" sap:deletable="false">
+          <End EntitySet="ZI_QBON_PLAN_DD" Role="FromRole_to_PlanKPIs"/>
+          <End EntitySet="ZI_QBON_PLAN_KPI_DD" Role="ToRole_to_PlanKPIs"/>
+        </AssociationSet>
         <EntitySet Name="ZI_QBON_USER_ACCESS" EntityType="cds_z_gcdqbon.ZI_QBON_USER_ACCESSType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
         <EntitySet Name="ZI_QBON_DD" EntityType="cds_z_gcdqbon.ZI_QBON_DDType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
         <EntitySet Name="ZI_QBON_KPI" EntityType="cds_z_gcdqbon.ZI_QBON_KPIType" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>

@@ -43,7 +43,7 @@
                                 items="{mQuartersModel>/availableYears}"
                                 change=".onYearChange"
                                 forceSelection="false"
-                                enabled="{mQuartersModel>/isYearEnabled}">
+                                enabled="{= ${mQuartersModel>/availableYears}.length > 0 }">
                                 <core:Item key="{mQuartersModel>year}" text="{mQuartersModel>year}"/>
                             </Select>
                         </VBox>
@@ -57,7 +57,7 @@
                             type="Success"
                             icon="sap-icon://navigation-right-arrow"
                             iconFirst="false"
-                            enabled="{mQuartersModel>/isSearchEnabled}"
+                            enabled="{= !!${mQuartersModel>/searchCriteria/globalId} &amp;&amp; !!${mQuartersModel>/searchCriteria/year} }"
                             press=".onContinue"/>
                     </VBox>
                 </VBox>

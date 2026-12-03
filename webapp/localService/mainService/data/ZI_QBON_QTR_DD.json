@@ -1,0 +1,50 @@
+[
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q1",
+    "VarPayTemplateName": "2025 Q1 Global Sales Bonus - EC",
+    "periodStart": "20250101",
+    "periodEnd": "20250331",
+    "totalQuarterAward": "97335.44",
+    "bonusableEarnings": "1216693",
+    "quarterTargetPercent": "4",
+    "quarterTargetAmount": "48667.72"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q2",
+    "VarPayTemplateName": "2025 Q2 Global Sales Bonus - EC",
+    "periodStart": "20250401",
+    "periodEnd": "20250630",
+    "totalQuarterAward": "47944.93",
+    "bonusableEarnings": "1314028",
+    "quarterTargetPercent": "4",
+    "quarterTargetAmount": "52561.12"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q3",
+    "VarPayTemplateName": "2025 Q3 Global Sales Bonus - EC",
+    "periodStart": "20250701",
+    "periodEnd": "20250930",
+    "totalQuarterAward": "30269.95",
+    "bonusableEarnings": "1314028",
+    "quarterTargetPercent": "4",
+    "quarterTargetAmount": "52561.12"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q4",
+    "VarPayTemplateName": "2025 Q4 Global Sales Bonus - EC",
+    "periodStart": "20251001",
+    "periodEnd": "20251231",
+    "totalQuarterAward": "49468.8",
+    "bonusableEarnings": "1379729",
+    "quarterTargetPercent": "4",
+    "quarterTargetAmount": "55189.16"
+  }
+]

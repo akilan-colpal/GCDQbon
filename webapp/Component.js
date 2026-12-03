@@ -2,8 +2,10 @@ sap.ui.define([
     "sap/ui/core/UIComponent",
     "sap/ui/model/json/JSONModel",
     "sap/m/BusyDialog",
+    "sap/m/IllustratedMessage",
+    "sap/m/MessageToast",
     "adobeform/model/models"
-], function (UIComponent, JSONModel, BusyDialog, models) {
+], function (UIComponent, JSONModel, BusyDialog, IllustratedMessage, MessageToast, models) {
     "use strict";
 
     return UIComponent.extend("adobeform.Component", {
@@ -32,12 +34,8 @@ sap.ui.define([
             this.setModel(oUserDataModel, "mUserDataModel");
 
             this.setModel(new JSONModel({
-                allPeriods: [],
                 availableYears: [],
-                availableQuarters: [],
-                isYearEnabled: false,
                 treeHierarchy: [],
-                isSearchEnabled: false,
                 selectedEmployeeName: "",
                 quarterCards: [],
                 ytdAmount: "0",
@@ -50,8 +48,6 @@ sap.ui.define([
 
             this.setModel(new JSONModel({
                 data: {},
-                isPdfButtonVisible: false,
-                pdfLoading: false,
                 searchCriteria: {
                     globalId: "",
                     year: "",
@@ -240,12 +236,16 @@ sap.ui.define([
 
         getIllustratedMessage: function (sErrorMessage) {
             this.fnCloseBusyDialog();
+            if (sErrorMessage) {
+                MessageToast.show(sErrorMessage);
+            }
             var oLang = this.getModel("i18n").getResourceBundle();
-            var sMessage = sErrorMessage || oLang.getText("ACCESS_DENIED_DESCRIPTION");
-            this.getModel("mUserDataModel").setProperty("/accessDeniedMessage", sMessage);
-            var oRouter = this.getRouter();
-            oRouter.initialize(true);
-            oRouter.navTo("RouteAccessDenied", {}, true);
+            var oMessage = new IllustratedMessage({
+                title: oLang.getText("ACCESS_DENIED_TITLE"),
+                description: oLang.getText("ACCESS_DENIED_DESCRIPTION"),
+                illustrationType: "sapIllus-ErrorScreen"
+            });
+            oMessage.placeAt("content", "only");
         },
 
         fnCloseBusyDialog: function () {

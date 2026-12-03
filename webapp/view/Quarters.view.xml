@@ -51,7 +51,7 @@
                                 class="qbContrastText qbHeroNumber sapUiTinyMarginEnd"
                                 titleStyle="H1"
                                 wrapping="true"
-                                text="{path: 'mQuartersModel>/ytdAmount', formatter: '.formatCleanNumber'}"/>
+                                text="{path: 'mQuartersModel>/ytdAmount', formatter: '.formatter.formatCleanNumber'}"/>
                             <Title text="{mQuartersModel>/currency}" titleStyle="H4" class="qbContrastText"/>
                         </HBox>
                         <Title text="{i18n>PICK_QUARTER}" titleStyle="H4" wrapping="true" class="qbContrastText sapUiSmallMarginTop"/>
@@ -95,8 +95,11 @@
                                         <ObjectNumber
                                             class="sapUiTinyMarginEnd sapMObjectNumberLongText"
                                             emphasized="true"
-                                            number="{path: 'mQuartersModel>totalQuarterAward', formatter: '.formatCleanNumber'}"
+                                            number="{path: 'mQuartersModel>totalQuarterAward', formatter: '.formatter.formatCleanNumber'}"
                                             unit="{mQuartersModel>currency}"/>
+                                        <Text
+                                            text="{i18n>GET_DETAILS}"
+                                            class="qbAccent sapUiTinyMarginBegin sapUiVisibleOnlyOnDesktop"/>
                                         <core:Icon
                                             src="sap-icon://navigation-right-arrow"
                                             decorative="true"

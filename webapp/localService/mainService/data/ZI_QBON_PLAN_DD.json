@@ -1,0 +1,62 @@
+[
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q1",
+    "planId": "01",
+    "segmentStart": "20250101",
+    "segmentEnd": "20250331",
+    "planType": "75/25 Net Sales /Margin",
+    "segmentAward": "97335.44",
+    "prorationPercent": "100",
+    "proratedTarget": "48667.72"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q2",
+    "planId": "01",
+    "segmentStart": "20250401",
+    "segmentEnd": "20250630",
+    "planType": "75/25 Net Sales /Margin",
+    "segmentAward": "47944.93",
+    "prorationPercent": "100",
+    "proratedTarget": "52561.12"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q3",
+    "planId": "01",
+    "segmentStart": "20250701",
+    "segmentEnd": "20250930",
+    "planType": "75/25 Net Sales /Margin",
+    "segmentAward": "30269.95",
+    "prorationPercent": "100",
+    "proratedTarget": "52561.12"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q4",
+    "planId": "01",
+    "segmentStart": "20251001",
+    "segmentEnd": "20251130",
+    "planType": "75/25 Net Sales /Margin",
+    "segmentAward": "32797.81",
+    "prorationPercent": "66",
+    "proratedTarget": "36590.41"
+  },
+  {
+    "global_id": "00015525",
+    "bonusYear": "2025",
+    "bonusQuarter": "Q4",
+    "planId": "02",
+    "segmentStart": "20251201",
+    "segmentEnd": "20251231",
+    "planType": "75/25 Net Sales /Margin",
+    "segmentAward": "16670.99",
+    "prorationPercent": "34",
+    "proratedTarget": "18598.75"
+  }
+]

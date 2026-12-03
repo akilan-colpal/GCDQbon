@@ -17,10 +17,22 @@ sap.ui.define([
         return DateFormat.getDateInstance({ pattern: "MMM dd" }).format(oDate);
     }
 
+    function formatCleanNumber(sValue) {
+        if (sValue === null || sValue === undefined || sValue === "") {
+            return "";
+        }
+        var fValue = parseFloat(String(sValue).trim());
+        if (isNaN(fValue)) {
+            return sValue;
+        }
+        return fValue.toLocaleString(undefined, {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 20
+        });
+    }
+
     return {
-        /**
-         * Formats a start/end yyyyMMdd pair into "MMM dd - MMM dd".
-         */
+
         formatDateRange: function (sStart, sEnd) {
             var sStartText = formatShortDate(sStart);
             var sEndText = formatShortDate(sEnd);
@@ -28,6 +40,13 @@ sap.ui.define([
                 return sStartText + " - " + sEndText;
             }
             return sStartText || sEndText || "";
+        },
+
+        formatCleanNumber: formatCleanNumber,
+
+        formatPercent: function (sValue) {
+            var sFormatted = formatCleanNumber(sValue);
+            return sFormatted ? sFormatted + "%" : "";
         }
     };
 });

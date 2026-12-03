@@ -30,7 +30,6 @@ sap.ui.define([
                 var sDisplayName = oUserDataModel.getProperty("/displayName");
                 oQuartersModel.setProperty("/selectedEmployeeName", this._formatEmployeeLabel(sDisplayName, sEmpId));
                 oQuartersModel.setProperty("/searchCriteria/globalId", sEmpId);
-                this._updateSearchEnabled();
                 this._loadDropdownData(sEmpId);
             }
         },
@@ -77,7 +76,6 @@ sap.ui.define([
 
             oViewModel.setProperty("/selectedEmployeeName", this._formatEmployeeLabel(oUserDataModel.getProperty("/displayName"), sRootEmpId));
             oViewModel.setProperty("/searchCriteria/globalId", sRootEmpId);
-            this._updateSearchEnabled();
 
             try {
                 var oUserData = await this._fetchSFData("/User('" + sRootEmpId + "')", {
@@ -118,8 +116,6 @@ sap.ui.define([
             oViewModel.setProperty("/selectedEmployeeName", sLabel || sSelectedId);
             oViewModel.setProperty("/searchCriteria/globalId", sSelectedId);
             this.byId("bonusYearInput").setSelectedKey("");
-            oViewModel.setProperty("/isYearEnabled", false);
-            this._updateSearchEnabled();
             this._loadDropdownData(sSelectedId);
         },
 
@@ -201,16 +197,12 @@ sap.ui.define([
             });
             var oDetailModel = this.getOwnerComponent().getModel("mDetailModel");
             oDetailModel.setProperty("/data", {});
-            oDetailModel.setProperty("/isPdfButtonVisible", false);
-            oDetailModel.setProperty("/pdfLoading", false);
             oDetailModel.setProperty("/searchCriteria", {
                 globalId: sEmployeeId,
                 year: "",
                 quarter: ""
             });
             this.byId("bonusYearInput").setSelectedKey("");
-            oViewModel.setProperty("/isYearEnabled", false);
-            this._updateSearchEnabled();
 
             var aFilters = [
                 new Filter("externalCode", FilterOperator.EQ, sEmployeeId)
@@ -226,30 +218,15 @@ sap.ui.define([
                 success: function (oData) {
                     var aResults = oData.results || [];
                     var aYears = [];
-                    var aParsedPeriods = [];
 
                     aResults.forEach(function (item) {
                         var sTemplateName = item.cust_VarPayTemplateName;
-
-                        if (sTemplateName) {
-                            var aMatch = sTemplateName.match(/(\d{4})\s+(Q[1-4])/i);
-                            if (aMatch) {
-                                var sYear = aMatch[1];
-                                var sQuarter = aMatch[2].toUpperCase();
-
-                                if (parseInt(sYear, 10) < 2025) {
-                                    return;
-                                }
-
-                                aParsedPeriods.push({
-                                    bonusYear: sYear,
-                                    bonusQuarter: sQuarter,
-                                    templateName: sTemplateName
-                                });
-
-                                if (!aYears.some(function (y) { return y.year === sYear; })) {
-                                    aYears.push({ year: sYear });
-                                }
+                        var aMatch = sTemplateName && sTemplateName.match(/(\d{4})\s+Q[1-4]/i);
+                        if (aMatch) {
+                            var sYear = aMatch[1];
+                            if (parseInt(sYear, 10) >= 2025 &&
+                                !aYears.some(function (y) { return y.year === sYear; })) {
+                                aYears.push({ year: sYear });
                             }
                         }
                     });
@@ -258,25 +235,16 @@ sap.ui.define([
                         return a.year.localeCompare(b.year);
                     });
 
-                    oViewModel.setProperty("/allPeriods", aParsedPeriods);
                     oViewModel.setProperty("/availableYears", aYears);
                     this._closeBusyDialog();
 
                     if (aYears.length > 0) {
                         var sLatestYear = aYears[aYears.length - 1].year;
-                        var aQuarters = this._getQuartersForYear(aParsedPeriods, sLatestYear);
-
-                        oViewModel.setProperty("/availableQuarters", aQuarters);
-                        oViewModel.setProperty("/isYearEnabled", true);
 
                         this.byId("bonusYearInput").setSelectedKey(sLatestYear);
                         oViewModel.setProperty("/searchCriteria/year", sLatestYear);
-                        this._updateSearchEnabled();
                     } else {
-                        oViewModel.setProperty("/availableQuarters", []);
-                        oViewModel.setProperty("/isYearEnabled", false);
                         this.byId("bonusYearInput").setSelectedKey("");
-                        this._updateSearchEnabled();
                         var sEmployeeLabel = oViewModel.getProperty("/selectedEmployeeName") || sEmployeeId;
                         MessageBox.warning("No statements found for " + sEmployeeLabel);
                         oView.setBusy(false);
@@ -285,70 +253,35 @@ sap.ui.define([
                 error: function () {
                     oView.setBusy(false);
                     this._closeBusyDialog();
-                    oViewModel.setProperty("/isYearEnabled", false);
-                    this._updateSearchEnabled();
                 }.bind(this)
             });
         },
 
         // =======================================================
-        // YEAR / QUARTER DROPDOWNS
+        // YEAR DROPDOWN
         // =======================================================
-        _getQuartersForYear: function (aPeriods, sYear) {
-            var aQuarters = [];
-            (aPeriods || []).forEach(function (item) {
-                if (item.bonusYear === sYear &&
-                    !aQuarters.some(function (q) { return q.quarter === item.bonusQuarter; })) {
-                    aQuarters.push({ quarter: item.bonusQuarter });
-                }
-            });
-            aQuarters.sort(function (a, b) {
-                return a.quarter.localeCompare(b.quarter);
-            });
-            return aQuarters;
-        },
-
         onYearChange: function (oEvent) {
             var oViewModel = this.getOwnerComponent().getModel("mQuartersModel");
             var oSelectedItem = oEvent.getParameter("selectedItem");
             if (!oSelectedItem) {
                 return;
             }
-            var sSelectedYear = oSelectedItem.getKey();
-            var aAllPeriods = oViewModel.getProperty("/allPeriods") || [];
-            var aQuarters = this._getQuartersForYear(aAllPeriods, sSelectedYear);
-
-            oViewModel.setProperty("/availableQuarters", aQuarters);
-            oViewModel.setProperty("/searchCriteria/year", sSelectedYear);
+            oViewModel.setProperty("/searchCriteria/year", oSelectedItem.getKey());
             oViewModel.setProperty("/quarterCards", []);
             oViewModel.setProperty("/ytdAmount", "0");
-            this._updateSearchEnabled();
         },
 
         // =======================================================
         // STATEMENT SEARCH
         // =======================================================
-        _updateSearchEnabled: function () {
-            var oViewModel = this.getOwnerComponent().getModel("mQuartersModel");
-            var oYearSelect = this.byId("bonusYearInput");
-            var sGlobalId = oViewModel.getProperty("/searchCriteria/globalId") || "";
-            var bYearSelected = !!(oYearSelect && oYearSelect.getSelectedItem());
-
-            oViewModel.setProperty(
-                "/isSearchEnabled",
-                !!(sGlobalId && bYearSelected)
-            );
-        },
-
         onContinue: async function () {
             var oView = this.getView();
             var oViewModel = this.getOwnerComponent().getModel("mQuartersModel");
             var sGlobalId = oViewModel.getProperty("/searchCriteria/globalId") || "";
             var sYear = this.byId("bonusYearInput").getSelectedKey();
-            var aQuarters = oViewModel.getProperty("/availableQuarters") || [];
             var oODataModel = this.getOwnerComponent().getModel();
 
-            if (!sGlobalId || !sYear || aQuarters.length === 0) {
+            if (!sGlobalId || !sYear) {
                 return;
             }
 
@@ -361,7 +294,7 @@ sap.ui.define([
                             new Filter("global_id", FilterOperator.EQ, sGlobalId),
                             new Filter("bonusYear", FilterOperator.EQ, sYear)
                         ],
-                        urlParameters: { "$expand": "_Quarters/_Plans/_KPIs" },
+                        urlParameters: { "$expand": "to_Quarters/to_Plans/to_KPIs" },
                         success: function (oData) {
                             resolve((oData && oData.results && oData.results[0]) || {});
                         },
@@ -373,32 +306,16 @@ sap.ui.define([
 
                 var sYtdAmount = oYearRow.totalBonusYTD || "0";
                 var sCurrency = oYearRow.currency || "";
-                var aQtrRows = (oYearRow._Quarters && oYearRow._Quarters.results) || oYearRow._Quarters || [];
+                var aQtrRows = (oYearRow.to_Quarters && oYearRow.to_Quarters.results) || [];
 
-                var aCards = aQuarters.map(function (oQ) {
-                    var sQuarter = String(oQ.quarter || "").toUpperCase();
-                    var oQtr = aQtrRows.find(function (oItem) {
-                        return String(oItem.bonusQuarter || "").toUpperCase() === sQuarter;
-                    });
-
-                    if (!oQtr) {
-                        return {
-                            quarter: sQuarter,
-                            periodDays: "",
-                            totalQuarterAward: "0",
-                            currency: sCurrency,
-                            statement: null
-                        };
-                    }
-
-                    var aRawPlans = (oQtr._Plans && oQtr._Plans.results) || oQtr._Plans || [];
-                    var aPlans = aRawPlans.map(function (oPlan) {
+                var aCards = aQtrRows.map(function (oQtr) {
+                    var aPlans = ((oQtr.to_Plans && oQtr.to_Plans.results) || []).map(function (oPlan) {
                         return Object.assign({}, oPlan, {
                             periodDays: formatter.formatDateRange(oPlan.segmentStart, oPlan.segmentEnd),
-                            kpis: (oPlan._KPIs && oPlan._KPIs.results) || oPlan._KPIs || []
+                            kpis: (oPlan.to_KPIs && oPlan.to_KPIs.results) || []
                         });
                     }).sort(function (a, b) {
-                        return (a.segmentStart || "") < (b.segmentStart || "") ? -1 : 1;
+                        return (a.segmentStart || "").localeCompare(b.segmentStart || "");
                     });
 
                     var sPeriodDays = formatter.formatDateRange(oQtr.periodStart, oQtr.periodEnd);
@@ -410,7 +327,7 @@ sap.ui.define([
                     }
 
                     return {
-                        quarter: sQuarter,
+                        quarter: oQtr.bonusQuarter,
                         periodDays: sPeriodDays,
                         totalQuarterAward: oQtr.totalQuarterAward || "0",
                         currency: sCurrency,
@@ -419,6 +336,8 @@ sap.ui.define([
                             plans: aPlans
                         })
                     };
+                }).sort(function (a, b) {
+                    return a.quarter.localeCompare(b.quarter);
                 });
 
                 oViewModel.setProperty("/searchCriteria/year", sYear);

@@ -16,8 +16,8 @@
             <Text
                 text="{i18n>NO_KPIS}"
                 class="sapUiSmallMarginTop"
-                visible="{= !${mChartModel>kpis} || ${mChartModel>kpis}.length === 0 }"/>
-            <VBox width="100%" items="{path: 'mChartModel>kpis', templateShareable: false}">
+                visible="{= !${mDetailModel>kpis} || ${mDetailModel>kpis}.length === 0 }"/>
+            <VBox width="100%" items="{path: 'mDetailModel>kpis', templateShareable: false}">
                 <Panel
                     expandable="true"
                     expanded="false"
@@ -26,19 +26,19 @@
                     class="sapUiSmallMarginBottom sapUiNoContentPadding">
                     <headerToolbar>
                         <OverflowToolbar>
-                            <Title text="{mChartModel>KPIName}" level="H6"/>
+                            <Title text="{mDetailModel>KPIName}" level="H6"/>
                             <ObjectStatus
-                                text="{path: 'mChartModel>teamWeight', formatter: '.formatPercent'}"
+                                text="{path: 'mDetailModel>teamWeight', formatter: '.formatter.formatPercent'}"
                                 tooltip="{i18n>TEAM_WEIGHT}"
                                 inverted="true"
                                 state="None"
                                 class="sapUiTinyMarginBegin"
-                                visible="{= !!${mChartModel>teamWeight} }"/>
+                                visible="{= !!${mDetailModel>teamWeight} }"/>
                             <ToolbarSpacer/>
                             <ObjectNumber
                                 inverted="true"
                                 state="Information"
-                                number="{path: 'mChartModel>kpiPayout', formatter: '.formatCleanNumber'}"
+                                number="{path: 'mDetailModel>kpiPayout', formatter: '.formatter.formatCleanNumber'}"
                                 unit="{mDetailModel>/data/currency}"/>
                         </OverflowToolbar>
                     </headerToolbar>
@@ -49,18 +49,18 @@
                                     <VBox class="sapUiTinyMargin">
                                         <ObjectNumber
                                             emphasized="true"
-                                            number="{path: 'mChartModel>proratedTarget', formatter: '.formatCleanNumber'}"
+                                            number="{path: 'mDetailModel>proratedTarget', formatter: '.formatter.formatCleanNumber'}"
                                             unit="{mDetailModel>/data/currency}"/>
                                         <Label text="{i18n>PRORATED_TARGET}" class="sapUiTinyMarginTop"/>
                                     </VBox>
                                     <Title text="×" titleStyle="H5"/>
                                     <VBox alignItems="Center" class="sapUiTinyMargin">
-                                        <Title text="{ path: 'mChartModel>kpiWeight', formatter: '.formatPercent' }" titleStyle="H5"/>
+                                        <Title text="{ path: 'mDetailModel>kpiWeight', formatter: '.formatter.formatPercent' }" titleStyle="H5"/>
                                         <Label text="{i18n>KPI_WEIGHT}" class="sapUiTinyMarginTop"/>
                                     </VBox>
                                     <Title text="×" titleStyle="H5"/>
                                     <VBox alignItems="End" class="sapUiTinyMargin">
-                                        <Title text="{ path: 'mChartModel>teamWeight', formatter: '.formatPercent' }" titleStyle="H5"/>
+                                        <Title text="{ path: 'mDetailModel>teamWeight', formatter: '.formatter.formatPercent' }" titleStyle="H5"/>
                                         <Label text="{i18n>TEAM_WEIGHT}" class="sapUiTinyMarginTop"/>
                                     </VBox>
                                     <Title text="=" titleStyle="H5"/>
@@ -72,13 +72,13 @@
                                     <VBox alignItems="Center" class="qbFormulaResult">
                                         <ObjectNumber
                                             emphasized="true"
-                                            number="{path: 'mChartModel>kpiTargetAmount', formatter: '.formatCleanNumber'}"
+                                            number="{path: 'mDetailModel>kpiTargetAmount', formatter: '.formatter.formatCleanNumber'}"
                                             unit="{mDetailModel>/data/currency}"/>
                                         <Label text="{i18n>TARGET_AMOUNT}" class="sapUiTinyMarginTop"/>
                                     </VBox>
                                     <Title text="×" titleStyle="H5" class="sapUiLargeMarginBeginEnd"/>
                                     <VBox alignItems="Center" class="sapUiTinyMargin">
-                                        <Title text="{ path: 'mChartModel>kpiPayoutPercent', formatter: '.formatPercent' }" titleStyle="H5"/>
+                                        <Title text="{ path: 'mDetailModel>kpiPayoutPercent', formatter: '.formatter.formatPercent' }" titleStyle="H5"/>
                                         <Label text="{i18n>KPI_PAYOUT_PERCENT}" class="sapUiTinyMarginTop"/>
                                     </VBox>
                                 </HBox>
@@ -90,7 +90,7 @@
                                     <ObjectNumber
                                         emphasized="true"
                                         state="Information"
-                                        number="{path: 'mChartModel>kpiPayout', formatter: '.formatCleanNumber'}"
+                                        number="{path: 'mDetailModel>kpiPayout', formatter: '.formatter.formatCleanNumber'}"
                                         unit="{mDetailModel>/data/currency}"/>
                                 </HBox>
                             </VBox>
@@ -112,33 +112,33 @@
                                         <ColumnListItem>
                                             <cells>
                                                 <Text text="{i18n>THRESHOLD}"/>
-                                                <Text text="{path: 'mChartModel>kpiResThreshold', formatter: '.formatCleanNumber'}"/>
-                                                <Text text="{path: 'mChartModel>kpiThresholdPercent', formatter: '.formatPercent'}"/>
-                                                <Text text="{path: 'mChartModel>kpiThresholdAmount', formatter: '.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiResThreshold', formatter: '.formatter.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiThresholdPercent', formatter: '.formatter.formatPercent'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiThresholdAmount', formatter: '.formatter.formatCleanNumber'}"/>
                                             </cells>
                                         </ColumnListItem>
                                         <ColumnListItem>
                                             <cells>
                                                 <Text text="{i18n>TARGET}"/>
-                                                <Text text="{path: 'mChartModel>kpiResTarget', formatter: '.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiResTarget', formatter: '.formatter.formatCleanNumber'}"/>
                                                 <Text text="100%"/>
-                                                <Text text="{path: 'mChartModel>kpiTargetAmount', formatter: '.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiTargetAmount', formatter: '.formatter.formatCleanNumber'}"/>
                                             </cells>
                                         </ColumnListItem>
                                         <ColumnListItem>
                                             <cells>
                                                 <Text text="{i18n>MAX_PAYOUT}"/>
-                                                <Text text="{path: 'mChartModel>kpiResMaxPayout', formatter: '.formatCleanNumber'}"/>
-                                                <Text text="{path: 'mChartModel>kpiMaxPayoutPercent', formatter: '.formatPercent'}"/>
-                                                <Text text="{path: 'mChartModel>kpiMaxPayoutAmount', formatter: '.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiResMaxPayout', formatter: '.formatter.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiMaxPayoutPercent', formatter: '.formatter.formatPercent'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiMaxPayoutAmount', formatter: '.formatter.formatCleanNumber'}"/>
                                             </cells>
                                         </ColumnListItem>
                                         <ColumnListItem class="qbAchievementRow" highlight="Information">
                                             <cells>
                                                 <Text text="{i18n>ACHIEVEMENT}"/>
-                                                <Text text="{path: 'mChartModel>kpiResAchievement', formatter: '.formatCleanNumber'}"/>
-                                                <Text text="{ path: 'mChartModel>kpiPayoutPercent', formatter: '.formatPercent' }"/>
-                                                <Text text="{path: 'mChartModel>kpiPayout', formatter: '.formatCleanNumber'}"/>
+                                                <Text text="{path: 'mDetailModel>kpiResAchievement', formatter: '.formatter.formatCleanNumber'}"/>
+                                                <Text text="{ path: 'mDetailModel>kpiPayoutPercent', formatter: '.formatter.formatPercent' }"/>
+                                                <Text text="{path: 'mDetailModel>kpiPayout', formatter: '.formatter.formatCleanNumber'}"/>
                                             </cells>
                                         </ColumnListItem>
                                     </items>
@@ -147,19 +147,19 @@
                                     vizType="area"
                                     width="100%"
                                     height="16rem"
-                                    vizProperties="{mChartModel>vizProperties}"
+                                    vizProperties="{mDetailModel>vizProperties}"
                                     class="sapUiTinyMarginTop">
                                     <viz:dataset>
-                                        <viz.data:FlattenedDataset data="{path: 'mChartModel>chartPoints', templateShareable: true}">
+                                        <viz.data:FlattenedDataset data="{path: 'mDetailModel>chartPoints', templateShareable: true}">
                                             <viz.data:dimensions>
                                                 <viz.data:DimensionDefinition
                                                     name="KPI result"
-                                                    value="{mChartModel>label}"/>
+                                                    value="{mDetailModel>label}"/>
                                             </viz.data:dimensions>
                                             <viz.data:measures>
                                                 <viz.data:MeasureDefinition
                                                     name="Payout %"
-                                                    value="{mChartModel>payoutPercent}"/>
+                                                    value="{mDetailModel>payoutPercent}"/>
                                             </viz.data:measures>
                                         </viz.data:FlattenedDataset>
                                     </viz:dataset>
