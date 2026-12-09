@@ -48,7 +48,6 @@
                             </Select>
                         </VBox>
 
-                        <!-- Enabled when an employee and a year are selected. -->
                         <Button
                             id="getDetailsButton"
                             class="sapUiSmallMarginTop"
