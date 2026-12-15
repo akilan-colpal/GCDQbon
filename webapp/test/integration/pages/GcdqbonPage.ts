@@ -2,7 +2,7 @@ import Opa5 from "sap/ui/test/Opa5";
 
 const sViewName = "Start";
 
-export default class adobeFormPage extends Opa5 {
+export default class GcdqbonPage extends Opa5 {
 	// Actions
 
 

@@ -6,7 +6,7 @@ sap.ui.define([
 ], function (UI5Object, Fragment, Filter, FilterOperator) {
     "use strict";
 
-    return UI5Object.extend("adobeform.controller.EmployeeValueHelpHandler.controller", {
+    return UI5Object.extend("gcdqbon.controller.EmployeeValueHelpHandler.controller", {
 
         constructor: function (oParentController) {
             this.oParentController = oParentController;
@@ -20,7 +20,7 @@ sap.ui.define([
             if (!this._pTreeDialog) {
                 this._pTreeDialog = Fragment.load({
                     id: this.oView.getId(),
-                    name: "adobeform.fragment.EmployeeTreeValueHelp",
+                    name: "gcdqbon.fragment.EmployeeTreeValueHelp",
                     controller: this
                 }).then(function (oDialog) {
                     this.oView.addDependent(oDialog);

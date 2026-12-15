@@ -1,5 +1,5 @@
 <mvc:View
-    controllerName="adobeform.controller.Quarters"
+    controllerName="gcdqbon.controller.Quarters"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:f="sap.f"
@@ -115,7 +115,7 @@
                     <VBox class="qbQuartersArt" width="100%" height="100%"/>
                 </content>
             </Page>
-            <core:Fragment fragmentName="adobeform.fragment.DetailSheet" type="XML"/>
+            <core:Fragment fragmentName="gcdqbon.fragment.DetailSheet" type="XML"/>
         </f:midColumnPages>
     </f:FlexibleColumnLayout>
 </mvc:View>

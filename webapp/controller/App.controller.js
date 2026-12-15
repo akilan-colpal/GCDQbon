@@ -5,7 +5,7 @@ sap.ui.define([
 ], function (Controller, Localization, JSONModel) {
     "use strict";
 
-    return Controller.extend("adobeform.controller.App", {
+    return Controller.extend("gcdqbon.controller.App", {
 
         onInit: function () {
             var sLanguage = (Localization.getLanguage() || "en").toLowerCase();

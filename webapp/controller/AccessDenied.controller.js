@@ -3,7 +3,7 @@ sap.ui.define([
 ], function (Controller) {
     "use strict";
 
-    return Controller.extend("adobeform.controller.AccessDenied", {
+    return Controller.extend("gcdqbon.controller.AccessDenied", {
         onInit: function () {
         }
     });

@@ -11,7 +11,7 @@
     "outDir": "./dist",
     "baseUrl": "./",
     "paths": {
-      "adobeform/*": [
+      "gcdqbon/*": [
         "./webapp/*"
       ],
       "unit/*": [

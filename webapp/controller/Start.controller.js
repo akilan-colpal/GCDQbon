@@ -5,13 +5,13 @@ sap.ui.define([
     "sap/ui/model/FilterOperator",
     "sap/m/MessageBox",
     "sap/m/BusyDialog",
-    "adobeform/controller/HRValueHelpHandler.controller",
-    "adobeform/controller/EmployeeValueHelpHandler.controller",
-    "adobeform/model/formatter"
+    "gcdqbon/controller/HRValueHelpHandler.controller",
+    "gcdqbon/controller/EmployeeValueHelpHandler.controller",
+    "gcdqbon/model/formatter"
 ], function (Controller, JSONModel, Filter, FilterOperator, MessageBox, BusyDialog, HRValueHelpHandler, EmployeeValueHelpHandler, formatter) {
     "use strict";
 
-    return Controller.extend("adobeform.controller.Start", {
+    return Controller.extend("gcdqbon.controller.Start", {
 
         onInit: function () {
             var oQuartersModel = this.getOwnerComponent().getModel("mQuartersModel");

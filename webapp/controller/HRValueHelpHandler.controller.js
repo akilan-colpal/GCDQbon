@@ -10,7 +10,7 @@ sap.ui.define([
 ], function (UI5Object, Fragment, Filter, FilterOperator, SearchField, Label, Column, Text) {
     "use strict";
 
-    return UI5Object.extend("adobeform.controller.HRValueHelpHandler.controller", {
+    return UI5Object.extend("gcdqbon.controller.HRValueHelpHandler.controller", {
 
         constructor: function (oParentController) {
             this.oParentController = oParentController;
@@ -38,7 +38,7 @@ sap.ui.define([
 
             Fragment.load({
                 id: this.oView.getId(),
-                name: "adobeform.fragment.HRSelectValueHelp",
+                name: "gcdqbon.fragment.HRSelectValueHelp",
                 controller: this
             }).then(function (oDialog) {
                 this.oValueHelpDialog = oDialog;

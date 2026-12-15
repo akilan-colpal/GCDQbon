@@ -212,7 +212,7 @@
                                         </HBox>
                                     </HBox>
 
-                                    <core:Fragment fragmentName="adobeform.fragment.KpiDetail" type="XML"/>
+                                    <core:Fragment fragmentName="gcdqbon.fragment.KpiDetail" type="XML"/>
                                 </IconTabFilter>
                             </items>
                         </IconTabBar>

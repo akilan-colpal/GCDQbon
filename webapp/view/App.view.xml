@@ -1,4 +1,4 @@
-<mvc:View controllerName="adobeform.controller.App"
+<mvc:View controllerName="gcdqbon.controller.App"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:tnt="sap.tnt"
@@ -12,7 +12,7 @@
             <tnt:ToolHeader id="toolHeader" class="toolHeader">
                 <Image
                     id="logo"
-                    src="{value: 'adobeform/image/ColPal_Icon.svg', formatter: 'sap.ui.require.toUrl'}"
+                    src="{value: 'gcdqbon/image/ColPal_Icon.svg', formatter: 'sap.ui.require.toUrl'}"
                     width="auto"
                     height="8.5rem"
                     decorative="true"/>

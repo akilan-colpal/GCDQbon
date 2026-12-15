@@ -3,11 +3,11 @@ sap.ui.define([
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
     "sap/m/MessageBox",
-    "adobeform/model/formatter"
+    "gcdqbon/model/formatter"
 ], function (Controller, Filter, FilterOperator, MessageBox, formatter) {
     "use strict";
 
-    return Controller.extend("adobeform.controller.Quarters", {
+    return Controller.extend("gcdqbon.controller.Quarters", {
 
         formatter: formatter,
 

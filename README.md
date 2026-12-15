@@ -8,15 +8,15 @@
 |**Template Used**<br>Basic|
 |**Service Type**<br>None|
 |**Service URL**<br>N/A|
-|**Module Name**<br>adobeform|
-|**Application Title**<br>adobeForm|
+|**Module Name**<br>gcdqbon|
+|**Application Title**<br>GCD Bonus Statements|
 |**Namespace**<br>|
 |**UI5 Theme**<br>sap_horizon|
 |**UI5 Version**<br>1.147.2|
 |**Enable TypeScript**<br>True|
 |**Add Eslint configuration**<br>True, see https://www.npmjs.com/package/@sap-ux/eslint-plugin-fiori-tools#rules for the eslint rules.|
 
-## adobeform
+## gcdqbon
 
 An SAP Fiori application.
 
