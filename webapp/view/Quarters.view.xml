@@ -34,6 +34,7 @@
 
                 <VBox
                     visible="{= ${mQuartersModel>/quarterCards}.length > 0 }"
+                    class="qbQuarterPane"
                     width="100%">
 
                     <VBox class="qbBrandSurface qbHero" width="100%">
@@ -74,7 +75,7 @@
                                             displayShape="Circle"
                                             backgroundColor="Accent6"
                                             displaySize="XS"
-                                            class="sapUiTinyMarginEnd"/>
+                                            class="qbQuarterIcon sapUiTinyMarginEnd"/>
                                         <VBox>
                                             <Title text="{mQuartersModel>quarter}" titleStyle="H6"/>
                                             <Text text="{mQuartersModel>periodDays}"/>
@@ -83,16 +84,17 @@
 
                                     <HBox alignItems="Center" justifyContent="End">
                                         <layoutData>
-                                            <FlexItemData growFactor="0" shrinkFactor="1"/>
+                                            <FlexItemData shrinkFactor="0"/>
                                         </layoutData>
                                         <ObjectNumber
-                                            class="sapUiTinyMarginEnd sapMObjectNumberLongText"
+                                            class="qbQuarterAmount"
                                             emphasized="true"
                                             number="{path: 'mQuartersModel>totalQuarterAward', formatter: '.formatter.formatCleanNumber'}"
                                             unit="{mQuartersModel>currency}"/>
                                         <Text
                                             text="{i18n>GET_DETAILS}"
-                                            class="qbAccent sapUiTinyMarginBegin sapUiVisibleOnlyOnDesktop"/>
+                                            wrapping="false"
+                                            class="qbQuarterAction qbAccent sapUiTinyMarginBegin"/>
                                         <core:Icon
                                             src="sap-icon://navigation-right-arrow"
                                             decorative="true"
